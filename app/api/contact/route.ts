@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   const data = result.data;
 
   const summary = `
-NEW CONTACT MESSAGE — PickMyACA.com
+NEW CONTACT MESSAGE — PrimeHealthACA.com
 ======================================
 Name:     ${data.name}
 Email:    ${data.email}
@@ -45,7 +45,7 @@ Submitted: ${new Date().toISOString()}
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "PickMyACA <noreply@pickmyaca.com>",
+          from: "PrimeHealthACA <noreply@primehealthaca.com>",
           to: [toEmail],
           reply_to: data.email,
           subject: `Contact Message — ${data.name}`,
@@ -59,7 +59,7 @@ Submitted: ${new Date().toISOString()}
       console.error("Email send failed:", err);
     }
   } else {
-    console.log("[PickMyACA] Contact message (no email configured):\n", summary);
+    console.log("[PrimeHealthACA] Contact message (no email configured):\n", summary);
   }
 
   return NextResponse.json({ ok: true });

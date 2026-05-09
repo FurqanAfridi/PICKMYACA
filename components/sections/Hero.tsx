@@ -8,19 +8,19 @@ import QuoteDialog from "@/components/forms/QuoteDialog";
 export default function Hero() {
   return (
     <section
-      className="bg-brand-dark relative overflow-hidden"
+      className="bg-brand-purple relative overflow-hidden"
       aria-label="Hero — Get a Free ACA Health Insurance Quote"
     >
       {/* Subtle SVG wave pattern */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <svg
-          className="absolute bottom-0 left-0 w-full opacity-10"
+          className="absolute bottom-0 left-0 w-full opacity-6"
           viewBox="0 0 1440 200"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
         >
           <path
-            fill="#26A9E0"
+            fill="white"
             d="M0,80L60,90C120,100,240,120,360,120C480,120,600,100,720,85C840,70,960,60,1080,65C1200,70,1320,90,1380,100L1440,110L1440,200L0,200Z"
           />
         </svg>
@@ -29,7 +29,7 @@ export default function Hero() {
           viewBox="0 0 600 600"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <circle cx="300" cy="300" r="300" fill="#26A9E0" />
+          <circle cx="300" cy="300" r="300" fill="white" />
         </svg>
       </div>
 
@@ -37,23 +37,23 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
           {/* Left: Copy */}
           <div className="lg:col-span-3 text-white">
-            <div className="inline-flex items-center gap-2 bg-brand-light/20 border border-brand-light/30 text-brand-light text-sm font-medium px-4 py-1.5 rounded-full mb-6">
-              <span className="w-2 h-2 bg-brand-light rounded-full animate-pulse" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 bg-brand-red/20 border border-brand-red/30 text-white text-sm font-medium px-4 py-1.5 rounded-full mb-6">
+              <span className="w-2 h-2 bg-brand-red rounded-full animate-pulse" aria-hidden="true" />
               Open Enrollment Now Available
             </div>
 
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-bold leading-tight mb-6">
-              Find an Affordable ACA Health Plan That Fits Your Family — and Your Budget.
+              Affordable ACA Health Coverage — Tailored to Your Family and Budget.
             </h1>
 
-            <p className="text-blue-100 text-lg sm:text-xl leading-relaxed mb-8 max-w-xl">
-              Compare Marketplace plans, check your subsidy, and enroll with help from licensed agents — all in one place.
+            <p className="text-purple-100 text-lg sm:text-xl leading-relaxed mb-8 max-w-xl">
+              Compare Marketplace plans, check your subsidy, and enroll with help from licensed agents. Free, fast, and confidential.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-10 lg:hidden">
               <QuoteDialog
                 trigger={
-                  <button className="w-full sm:w-auto bg-brand-light text-white font-semibold px-8 py-4 rounded-xl text-lg hover:bg-[#1e96cc] hover:-translate-y-0.5 transition-all duration-150 shadow-lg flex items-center justify-center gap-2">
+                  <button className="w-full sm:w-auto bg-brand-red text-white font-semibold px-8 py-4 rounded-xl text-lg hover:bg-[#b01626] hover:-translate-y-0.5 transition-all duration-150 shadow-lg flex items-center justify-center gap-2">
                     Get a Free Quote
                     <ChevronRight className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -61,7 +61,7 @@ export default function Hero() {
               />
               <a
                 href="tel:+18880000000"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 border-2 border-white text-white font-semibold px-8 py-4 rounded-xl text-lg hover:bg-white hover:text-brand-dark transition-colors"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 border-2 border-white text-white font-semibold px-8 py-4 rounded-xl text-lg hover:bg-white hover:text-brand-purple transition-colors"
               >
                 <Phone className="w-5 h-5" aria-hidden="true" />
                 Call Now
@@ -76,8 +76,8 @@ export default function Hero() {
                 { stat: "50", label: "states served by licensed agents" },
               ].map(({ stat, label }) => (
                 <div key={stat}>
-                  <p className="text-3xl font-bold font-heading text-brand-light">{stat}</p>
-                  <p className="text-blue-200 text-sm mt-1">{label}</p>
+                  <p className="text-3xl font-bold font-heading text-white">{stat}</p>
+                  <p className="text-purple-200 text-sm mt-1">{label}</p>
                 </div>
               ))}
             </div>
@@ -86,7 +86,7 @@ export default function Hero() {
           {/* Right: Quote Form */}
           <div className="lg:col-span-2">
             <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-8">
-              <h2 className="text-xl font-bold text-brand-dark font-heading text-center mb-1">
+              <h2 className="text-xl font-bold text-brand-purple font-heading text-center mb-1">
                 Get Your Free Quote
               </h2>
               <p className="text-sm text-gray-500 text-center mb-5">

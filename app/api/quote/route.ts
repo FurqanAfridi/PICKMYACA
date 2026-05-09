@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
 
   // Format a readable summary for the email
   const summary = `
-NEW ACA QUOTE REQUEST — PickMyACA.com
+NEW ACA QUOTE REQUEST — PrimeHealthACA.com
 ==========================================
 Name:         ${data.firstName} ${data.lastName}
 Phone:        ${data.phone}
@@ -59,7 +59,7 @@ Submitted:    ${new Date().toISOString()}
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "PickMyACA <noreply@pickmyaca.com>",
+          from: "PrimeHealthACA <noreply@primehealthaca.com>",
           to: [toEmail],
           subject: `New ACA Quote — ${data.firstName} ${data.lastName} (${data.zipCode})`,
           text: summary,
@@ -74,7 +74,7 @@ Submitted:    ${new Date().toISOString()}
     }
   } else {
     // No credentials configured — log payload to stdout (safe for development)
-    console.log("[PickMyACA] Quote submission (no email configured):\n", summary);
+    console.log("[PrimeHealthACA] Quote submission (no email configured):\n", summary);
   }
 
   return NextResponse.json({ ok: true });

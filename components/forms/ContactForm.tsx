@@ -48,7 +48,7 @@ export default function ContactForm() {
             <CheckCircle2 className="w-9 h-9 text-green-500" aria-hidden="true" />
           </div>
         </div>
-        <h3 className="text-xl font-bold text-brand-dark font-heading mb-2">Message Sent!</h3>
+        <h3 className="text-xl font-bold text-brand-purple font-heading mb-2">Message Sent!</h3>
         <p className="text-gray-700 text-sm">
           Thanks for reaching out. We&apos;ll get back to you within one business day.
         </p>
@@ -60,37 +60,37 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
       <div>
         <label htmlFor="contact-name" className="block text-sm font-medium text-gray-700 mb-1">
-          Name <span aria-hidden="true" className="text-red-500">*</span>
+          Name <span aria-hidden="true" className="text-brand-red">*</span>
         </label>
         <input
           id="contact-name"
           type="text"
           autoComplete="name"
           placeholder="Your full name"
-          className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+          className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
           aria-required="true"
           {...register("name")}
         />
         {errors.name && (
-          <p className="text-red-500 text-xs mt-1" role="alert">{errors.name.message}</p>
+          <p className="text-brand-red text-xs mt-1" role="alert">{errors.name.message}</p>
         )}
       </div>
 
       <div>
         <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 mb-1">
-          Email <span aria-hidden="true" className="text-red-500">*</span>
+          Email <span aria-hidden="true" className="text-brand-red">*</span>
         </label>
         <input
           id="contact-email"
           type="email"
           autoComplete="email"
           placeholder="you@example.com"
-          className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+          className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
           aria-required="true"
           {...register("email")}
         />
         {errors.email && (
-          <p className="text-red-500 text-xs mt-1" role="alert">{errors.email.message}</p>
+          <p className="text-brand-red text-xs mt-1" role="alert">{errors.email.message}</p>
         )}
       </div>
 
@@ -103,7 +103,7 @@ export default function ContactForm() {
           type="tel"
           autoComplete="tel"
           placeholder="(555) 555-5555"
-          className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+          className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
           value={watch("phone") || ""}
           onChange={(e) => {
             const formatted = formatPhone(e.target.value);
@@ -111,29 +111,29 @@ export default function ContactForm() {
           }}
         />
         {errors.phone && (
-          <p className="text-red-500 text-xs mt-1" role="alert">{errors.phone.message}</p>
+          <p className="text-brand-red text-xs mt-1" role="alert">{errors.phone.message}</p>
         )}
       </div>
 
       <div>
         <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 mb-1">
-          Message <span aria-hidden="true" className="text-red-500">*</span>
+          Message <span aria-hidden="true" className="text-brand-red">*</span>
         </label>
         <textarea
           id="contact-message"
           rows={4}
           placeholder="How can we help you?"
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition resize-none"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition resize-none"
           aria-required="true"
           {...register("message")}
         />
         {errors.message && (
-          <p className="text-red-500 text-xs mt-1" role="alert">{errors.message.message}</p>
+          <p className="text-brand-red text-xs mt-1" role="alert">{errors.message.message}</p>
         )}
       </div>
 
       {submitError && (
-        <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg" role="alert">
+        <div className="bg-red-50 border border-red-200 text-brand-red text-sm px-4 py-3 rounded-lg" role="alert">
           {submitError}
         </div>
       )}
@@ -141,7 +141,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full h-12 bg-brand-dark text-white font-semibold rounded-lg hover:bg-brand-light hover:-translate-y-0.5 transition-all duration-150 flex items-center justify-center gap-2 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full h-12 bg-brand-red text-white font-semibold rounded-lg hover:bg-[#b01626] hover:-translate-y-0.5 transition-all duration-150 flex items-center justify-center gap-2 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {isSubmitting ? (
           <>

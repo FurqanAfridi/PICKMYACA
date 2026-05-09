@@ -26,10 +26,10 @@ export default function HowItWorks() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <p className="text-brand-light font-semibold text-sm uppercase tracking-wider mb-3">
+          <p className="text-brand-red font-semibold text-sm uppercase tracking-wider mb-3">
             Simple Process
           </p>
-          <h2 id="how-it-works-heading" className="font-heading text-3xl sm:text-4xl font-bold text-brand-dark mb-4">
+          <h2 id="how-it-works-heading" className="font-heading text-3xl sm:text-4xl font-bold text-brand-purple mb-4">
             How It Works
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
@@ -40,16 +40,16 @@ export default function HowItWorks() {
         {/* Steps */}
         <div className="relative">
           {/* Connector line — desktop only */}
-          <div className="hidden lg:block absolute top-10 left-1/6 right-1/6 h-0.5 bg-brand-light/30" aria-hidden="true" />
+          <div className="hidden lg:block absolute top-10 left-1/6 right-1/6 h-0.5 bg-brand-purple/30" aria-hidden="true" />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {steps.map(({ number, title, description }) => (
-              <div key={number} className="relative flex flex-col items-center text-center lg:items-center">
+              <div key={number} className="relative flex flex-col items-center text-center">
                 {/* Step circle */}
-                <div className="w-20 h-20 rounded-full bg-brand-dark flex items-center justify-center mb-5 shrink-0 shadow-md relative z-10">
+                <div className="w-20 h-20 rounded-full bg-brand-red flex items-center justify-center mb-5 shrink-0 shadow-md relative z-10">
                   <span className="font-heading text-2xl font-bold text-white">{number}</span>
                 </div>
-                <h3 className="font-heading text-xl font-bold text-brand-dark mb-3">{title}</h3>
+                <h3 className="font-heading text-xl font-bold text-brand-purple mb-3">{title}</h3>
                 <p className="text-gray-600 leading-relaxed max-w-xs">{description}</p>
               </div>
             ))}
@@ -60,7 +60,7 @@ export default function HowItWorks() {
         <div className="text-center mt-14">
           <QuoteDialog
             trigger={
-              <button className="bg-brand-light text-white font-semibold px-8 py-4 rounded-xl text-lg hover:bg-[#1e96cc] hover:-translate-y-0.5 transition-all duration-150 shadow-md">
+              <button className="bg-brand-red text-white font-semibold px-8 py-4 rounded-xl text-lg hover:bg-[#b01626] hover:-translate-y-0.5 transition-all duration-150 shadow-md">
                 Start Step 1 — Get Your Free Quote
               </button>
             }

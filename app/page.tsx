@@ -10,11 +10,11 @@ import FAQ from "@/components/sections/FAQ";
 import CTABanner from "@/components/sections/CTABanner";
 
 export const metadata: Metadata = {
-  title: "Free ACA Health Insurance Quotes | PickMyACA",
+  title: "Free ACA Health Insurance Quotes | PrimeHealthACA",
   description:
     "Find and compare Affordable Care Act health insurance plans. Check your subsidy eligibility, compare Bronze, Silver, Gold & Platinum plans, and enroll with a licensed agent — completely free.",
   alternates: {
-    canonical: "https://pickmyaca.com",
+    canonical: "https://primehealthaca.com",
   },
 };
 

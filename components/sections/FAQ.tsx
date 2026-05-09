@@ -25,7 +25,7 @@ const faqs = [
     a: "Under the ACA, insurance companies cannot deny you coverage or charge you more because of a pre-existing condition. Whether you have diabetes, heart disease, cancer history, or any other health condition, you are guaranteed the right to purchase a Marketplace plan at the same rate as healthy enrollees.",
   },
   {
-    q: "How much does PickMyACA charge?",
+    q: "How much does PrimeHealthACA charge?",
     a: "Nothing — ever. Our quote-matching and agent assistance service is completely free to consumers. Licensed agents earn a commission from insurance carriers when you enroll, which means you get expert guidance at zero cost to you. There are no hidden fees, no subscriptions, and no obligation to enroll.",
   },
 ];
@@ -54,10 +54,10 @@ export default function FAQ() {
       />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-brand-light font-semibold text-sm uppercase tracking-wider mb-3">
+          <p className="text-brand-red font-semibold text-sm uppercase tracking-wider mb-3">
             Common Questions
           </p>
-          <h2 id="faq-heading" className="font-heading text-3xl sm:text-4xl font-bold text-brand-dark">
+          <h2 id="faq-heading" className="font-heading text-3xl sm:text-4xl font-bold text-brand-purple">
             Frequently Asked Questions
           </h2>
         </div>
@@ -75,9 +75,9 @@ export default function FAQ() {
                 aria-controls={`faq-answer-${index}`}
                 id={`faq-question-${index}`}
               >
-                <span className="font-semibold text-brand-dark pr-4">{faq.q}</span>
+                <span className="font-semibold text-brand-purple pr-4">{faq.q}</span>
                 <ChevronDown
-                  className={`w-5 h-5 text-brand-light shrink-0 transition-transform duration-200 ${
+                  className={`w-5 h-5 text-brand-purple shrink-0 transition-transform duration-200 ${
                     openIndex === index ? "rotate-180" : ""
                   }`}
                   aria-hidden="true"

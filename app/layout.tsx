@@ -18,13 +18,13 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pickmyaca.com"),
+  metadataBase: new URL("https://primehealthaca.com"),
   title: {
-    default: "PickMyACA — Free ACA Health Insurance Quotes",
-    template: "%s | PickMyACA",
+    default: "PrimeHealthACA — Free ACA Health Insurance Quotes",
+    template: "%s | PrimeHealthACA",
   },
   description:
-    "Compare Affordable Care Act (ACA/Obamacare) health insurance plans, check your subsidy eligibility, and enroll with help from licensed agents — free of charge.",
+    "Compare ACA Marketplace plans, check your subsidy, and enroll with help from licensed agents. Free quote in under 2 minutes.",
   keywords: [
     "ACA insurance",
     "Obamacare plans",
@@ -33,29 +33,30 @@ export const metadata: Metadata = {
     "subsidy eligibility",
     "free health insurance quote",
     "ACA enrollment",
+    "PrimeHealthACA",
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://pickmyaca.com",
-    siteName: "PickMyACA",
-    title: "PickMyACA — Free ACA Health Insurance Quotes",
+    url: "https://primehealthaca.com",
+    siteName: "PrimeHealthACA",
+    title: "PrimeHealthACA — Free ACA Health Insurance Quotes",
     description:
-      "Compare ACA Marketplace health plans, check your subsidy, and enroll with licensed agents — all in one place, completely free.",
+      "Compare ACA Marketplace plans, check your subsidy, and enroll with licensed agents — all in one place, completely free.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "PickMyACA — Free ACA Health Insurance Quotes",
+        alt: "PrimeHealthACA — Free ACA Health Insurance Quotes",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PickMyACA — Free ACA Health Insurance Quotes",
+    title: "PrimeHealthACA — Free ACA Health Insurance Quotes",
     description:
-      "Compare ACA Marketplace health plans and check your subsidy eligibility — free.",
+      "Compare ACA Marketplace plans and check your subsidy eligibility — free.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -74,9 +75,9 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "PickMyACA",
-  url: "https://pickmyaca.com",
-  logo: "https://pickmyaca.com/logo.png",
+  name: "PrimeHealthACA",
+  url: "https://primehealthaca.com",
+  logo: "https://primehealthaca.com/logo.svg",
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+1-888-000-0000",

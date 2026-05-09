@@ -1,4 +1,4 @@
-# PickMyACA — ACA Health Insurance Quote Site
+# PrimeHealthACA — ACA Health Insurance Quote Site
 
 A complete, production-ready ACA (Affordable Care Act / Obamacare) health insurance quote website built with Next.js 14, TypeScript, TailwindCSS, and shadcn/ui.
 
@@ -44,7 +44,7 @@ Without these variables, form submissions are accepted and logged to stdout — 
 ## Email Setup (Resend)
 
 1. Sign up at [resend.com](https://resend.com)
-2. Add and verify your sending domain (`pickmyaca.com`)
+2. Add and verify your sending domain (`primehealthaca.com`)
 3. Create an API key and add it to `.env.local`
 4. Update `from` address in `/app/api/quote/route.ts` if using a different email
 
@@ -59,7 +59,7 @@ The footer uses CSS `brightness-0 invert` to display the logo in white on the da
 | Location | Placeholder | File |
 |---|---|---|
 | Phone number | `+1 (888) 000-0000` | `Header.tsx`, `Footer.tsx`, `MobileNav.tsx`, pages |
-| Business email | `info@pickmyaca.com` | `Footer.tsx`, contact page |
+| Business email | `info@primehealthaca.com` | `Footer.tsx`, contact page |
 | Agent names/NPNs | Placeholder team | `app/about/page.tsx` |
 | Office address | `[Company Address]` | Legal pages, `contact/page.tsx` |
 | Google Maps embed | Placeholder coordinates | `app/contact/page.tsx` |

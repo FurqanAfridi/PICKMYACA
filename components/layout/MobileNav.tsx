@@ -51,7 +51,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
-        className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white shadow-xl flex flex-col animate-slide-down"
+        className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white shadow-xl flex flex-col"
         style={{ animation: "slideIn 0.3s ease-out forwards" }}
       >
         <style>{`
@@ -66,16 +66,16 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
           <Link href="/" onClick={onClose}>
             <Image
               src="/logo.svg"
-              alt="PickMyACA"
-              width={160}
-              height={42}
+              alt="PrimeHealthACA logo"
+              width={180}
+              height={46}
               className="h-9 w-auto"
             />
           </Link>
           <button
             ref={closeButtonRef}
             onClick={onClose}
-            className="p-2 rounded-md text-gray-700 hover:text-brand-light hover:bg-gray-100 transition-colors"
+            className="p-2 rounded-md text-gray-700 hover:text-brand-purple hover:bg-gray-100 transition-colors"
             aria-label="Close navigation menu"
           >
             <X className="w-6 h-6" aria-hidden="true" />
@@ -93,7 +93,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
               key={href}
               href={href}
               onClick={onClose}
-              className="text-xl font-semibold text-brand-dark py-3 px-4 rounded-lg hover:bg-blue-50 hover:text-brand-light transition-colors"
+              className="text-xl font-semibold text-brand-purple py-3 px-4 rounded-lg hover:bg-purple-50 hover:text-brand-red transition-colors"
             >
               {label}
             </Link>
@@ -104,7 +104,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
         <div className="p-6 border-t border-gray-200 flex flex-col gap-3">
           <a
             href="tel:+18880000000"
-            className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg border-2 border-brand-dark text-brand-dark font-semibold hover:bg-brand-dark hover:text-white transition-colors"
+            className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg border-2 border-brand-purple text-brand-purple font-semibold hover:bg-brand-purple hover:text-white transition-colors"
             aria-label="Call us"
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
@@ -113,7 +113,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
           <QuoteDialog
             trigger={
               <button
-                className="w-full py-3 px-4 bg-brand-light text-white font-semibold rounded-lg hover:bg-[#1e96cc] transition-colors"
+                className="w-full py-3 px-4 bg-brand-red text-white font-semibold rounded-lg hover:bg-[#b01626] transition-colors"
                 onClick={onClose}
               >
                 Get a Free Quote

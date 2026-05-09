@@ -10,8 +10,8 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          dark: "#0A2A47",
-          light: "#26A9E0",
+          purple: "#5D1F7D",
+          red: "#D01B30",
         },
         gray: {
           200: "#E5E7EB",

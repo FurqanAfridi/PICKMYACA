@@ -6,9 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, ChevronRight, ChevronLeft, Phone, Lock, Zap, MessageCircle, Gift } from "lucide-react";
 import { step1Schema, step2Schema, step3Schema, type Step1Data, type Step2Data, type Step3Data } from "@/lib/validations/quote";
 import { formatPhone } from "@/lib/utils";
-import { z } from "zod";
 
-const STORAGE_KEY = "pickmyaca_quote_draft";
+const STORAGE_KEY = "primehealthaca_quote_draft";
 
 const INCOME_OPTIONS = [
   { value: "under_20k", label: "Under $20,000" },
@@ -53,7 +52,6 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
   const [isMedicare, setIsMedicare] = useState(false);
 
-  // Load draft from sessionStorage
   useEffect(() => {
     try {
       const draft = sessionStorage.getItem(STORAGE_KEY);
@@ -66,7 +64,6 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
     } catch {}
   }, []);
 
-  // Save draft to sessionStorage
   useEffect(() => {
     try {
       sessionStorage.setItem(
@@ -76,7 +73,6 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
     } catch {}
   }, [allData, coveragePriorities, step]);
 
-  // Step 1 form
   const form1 = useForm<Step1Data>({
     resolver: zodResolver(step1Schema),
     defaultValues: {
@@ -87,7 +83,6 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
     },
   });
 
-  // Step 2 form
   const form2 = useForm<Step2Data>({
     resolver: zodResolver(step2Schema),
     defaultValues: {
@@ -99,7 +94,6 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
     },
   });
 
-  // Step 3 form
   const form3 = useForm<Step3Data>({
     resolver: zodResolver(step3Schema),
     defaultValues: {
@@ -155,25 +149,24 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
     );
   };
 
-  // --- Success screen ---
   if (isSuccess) {
     const firstName = form3.getValues("firstName");
     return (
       <div className="text-center py-8 px-4">
         <div className="flex justify-center mb-4">
-          <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
-            <CheckCircle2 className="w-9 h-9 text-green-500" aria-hidden="true" />
+          <div className="w-16 h-16 rounded-full bg-brand-red/10 flex items-center justify-center">
+            <CheckCircle2 className="w-9 h-9 text-brand-red" aria-hidden="true" />
           </div>
         </div>
-        <h3 className="text-2xl font-bold text-brand-dark font-heading mb-3">
+        <h3 className="text-2xl font-bold text-brand-purple font-heading mb-3">
           Thanks, {firstName}!
         </h3>
         <p className="text-gray-700 mb-6 max-w-sm mx-auto">
-          A licensed agent will reach out shortly with your personalized ACA plan options.
+          A licensed PrimeHealthACA agent will reach out shortly with your personalized ACA plan options.
         </p>
         <a
           href="tel:+18880000000"
-          className="inline-flex items-center gap-2 bg-brand-dark text-white font-semibold px-6 py-3 rounded-lg hover:bg-brand-light transition-colors"
+          className="inline-flex items-center gap-2 bg-brand-red text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#b01626] transition-colors"
         >
           <Phone className="w-4 h-4" aria-hidden="true" />
           Call Now: +1 (888) 000-0000
@@ -182,14 +175,13 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
     );
   }
 
-  // --- Medicare redirect screen ---
   if (isMedicare) {
     return (
       <div className="text-center py-8 px-4">
-        <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
-          <CheckCircle2 className="w-9 h-9 text-brand-light" aria-hidden="true" />
+        <div className="w-16 h-16 rounded-full bg-brand-purple/10 flex items-center justify-center mx-auto mb-4">
+          <CheckCircle2 className="w-9 h-9 text-brand-purple" aria-hidden="true" />
         </div>
-        <h3 className="text-2xl font-bold text-brand-dark font-heading mb-3">
+        <h3 className="text-2xl font-bold text-brand-purple font-heading mb-3">
           You May Qualify for Medicare
         </h3>
         <p className="text-gray-700 mb-6 max-w-sm mx-auto">
@@ -197,22 +189,20 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
         </p>
         <a
           href="tel:+18880000000"
-          className="inline-flex items-center gap-2 bg-brand-light text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1e96cc] transition-colors mb-3"
+          className="inline-flex items-center gap-2 bg-brand-red text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#b01626] transition-colors mb-3"
         >
           <Phone className="w-4 h-4" aria-hidden="true" />
           Speak to a Specialist
         </a>
         <button
           onClick={() => { setIsMedicare(false); setStep(2); }}
-          className="block mx-auto text-sm text-gray-500 hover:text-brand-light underline mt-2"
+          className="block mx-auto text-sm text-gray-500 hover:text-brand-purple underline mt-2"
         >
           Go back
         </button>
       </div>
     );
   }
-
-  const progressPct = ((step - 1) / 3) * 100;
 
   return (
     <div>
@@ -239,7 +229,7 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
         </div>
         <div className="h-2 bg-gray-200 rounded-full overflow-hidden" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={3} aria-label={`Step ${step} of 3`}>
           <div
-            className="h-full bg-brand-light rounded-full transition-all duration-500 ease-out"
+            className="h-full bg-brand-red rounded-full transition-all duration-500 ease-out"
             style={{ width: `${(step / 3) * 100}%` }}
           />
         </div>
@@ -248,11 +238,11 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
       {/* Step 1 */}
       {step === 1 && (
         <form onSubmit={form1.handleSubmit(handleStep1)} noValidate className="space-y-4">
-          <h3 className="text-xl font-bold text-brand-dark font-heading">About Your Household</h3>
+          <h3 className="text-xl font-bold text-brand-purple font-heading">About Your Household</h3>
 
           <div>
             <label htmlFor="zipCode" className="block text-sm font-medium text-gray-700 mb-1">
-              ZIP Code <span aria-hidden="true" className="text-red-500">*</span>
+              ZIP Code <span aria-hidden="true" className="text-brand-red">*</span>
             </label>
             <input
               id="zipCode"
@@ -260,19 +250,19 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
               inputMode="numeric"
               maxLength={5}
               placeholder="e.g. 90210"
-              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
               aria-required="true"
               aria-describedby={form1.formState.errors.zipCode ? "zip-error" : undefined}
               {...form1.register("zipCode")}
             />
             {form1.formState.errors.zipCode && (
-              <p id="zip-error" className="text-red-500 text-xs mt-1" role="alert">{form1.formState.errors.zipCode.message}</p>
+              <p id="zip-error" className="text-brand-red text-xs mt-1" role="alert">{form1.formState.errors.zipCode.message}</p>
             )}
           </div>
 
           <div>
             <label htmlFor="householdSize" className="block text-sm font-medium text-gray-700 mb-1">
-              Household Size <span aria-hidden="true" className="text-red-500">*</span>
+              Household Size <span aria-hidden="true" className="text-brand-red">*</span>
             </label>
             <input
               id="householdSize"
@@ -280,24 +270,24 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
               min={1}
               max={10}
               placeholder="Include yourself, spouse, and dependents"
-              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
               aria-required="true"
               aria-describedby={form1.formState.errors.householdSize ? "household-error" : undefined}
               {...form1.register("householdSize", { valueAsNumber: true })}
             />
             {form1.formState.errors.householdSize && (
-              <p id="household-error" className="text-red-500 text-xs mt-1" role="alert">{form1.formState.errors.householdSize.message}</p>
+              <p id="household-error" className="text-brand-red text-xs mt-1" role="alert">{form1.formState.errors.householdSize.message}</p>
             )}
           </div>
 
           <div>
             <label htmlFor="annualIncome" className="block text-sm font-medium text-gray-700 mb-1">
-              Estimated Annual Household Income <span aria-hidden="true" className="text-red-500">*</span>
+              Estimated Annual Household Income <span aria-hidden="true" className="text-brand-red">*</span>
             </label>
-            <p className="text-xs text-gray-500 mb-1.5">Used to estimate your subsidy eligibility.</p>
+            <p className="text-xs text-gray-500 mb-1.5">Used to estimate your subsidy eligibility. Your info stays private.</p>
             <select
               id="annualIncome"
-              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
               aria-required="true"
               aria-describedby={form1.formState.errors.annualIncome ? "income-error" : undefined}
               {...form1.register("annualIncome")}
@@ -308,13 +298,13 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
               ))}
             </select>
             {form1.formState.errors.annualIncome && (
-              <p id="income-error" className="text-red-500 text-xs mt-1" role="alert">{String(form1.formState.errors.annualIncome.message)}</p>
+              <p id="income-error" className="text-brand-red text-xs mt-1" role="alert">{String(form1.formState.errors.annualIncome.message)}</p>
             )}
           </div>
 
           <fieldset>
             <legend className="block text-sm font-medium text-gray-700 mb-2">
-              Currently Insured? <span aria-hidden="true" className="text-red-500">*</span>
+              Currently Insured? <span aria-hidden="true" className="text-brand-red">*</span>
             </legend>
             <div className="flex flex-col gap-2">
               {[
@@ -326,7 +316,7 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
                   <input
                     type="radio"
                     value={opt.value}
-                    className="w-4 h-4 text-brand-light border-gray-300 focus:ring-brand-light"
+                    className="w-4 h-4 text-brand-red border-gray-300 focus:ring-brand-red"
                     {...form1.register("currentlyInsured")}
                   />
                   <span className="text-sm text-gray-700">{opt.label}</span>
@@ -334,13 +324,13 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
               ))}
             </div>
             {form1.formState.errors.currentlyInsured && (
-              <p className="text-red-500 text-xs mt-1" role="alert">{String(form1.formState.errors.currentlyInsured.message)}</p>
+              <p className="text-brand-red text-xs mt-1" role="alert">{String(form1.formState.errors.currentlyInsured.message)}</p>
             )}
           </fieldset>
 
           <button
             type="submit"
-            className="w-full h-12 bg-brand-light text-white font-semibold rounded-lg hover:bg-[#1e96cc] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center justify-center gap-2 shadow-sm"
+            className="w-full h-12 bg-brand-red text-white font-semibold rounded-lg hover:bg-[#b01626] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center justify-center gap-2 shadow-sm"
           >
             Next: Your Health Needs
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -351,28 +341,28 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
       {/* Step 2 */}
       {step === 2 && (
         <form onSubmit={form2.handleSubmit(handleStep2)} noValidate className="space-y-4">
-          <h3 className="text-xl font-bold text-brand-dark font-heading">Your Health Needs</h3>
+          <h3 className="text-xl font-bold text-brand-purple font-heading">Your Health Needs</h3>
 
           <div>
             <label htmlFor="dob" className="block text-sm font-medium text-gray-700 mb-1">
-              Date of Birth <span aria-hidden="true" className="text-red-500">*</span>
+              Date of Birth <span aria-hidden="true" className="text-brand-red">*</span>
             </label>
             <input
               id="dob"
               type="date"
-              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
               aria-required="true"
               aria-describedby={form2.formState.errors.dateOfBirth ? "dob-error" : undefined}
               {...form2.register("dateOfBirth")}
             />
             {form2.formState.errors.dateOfBirth && (
-              <p id="dob-error" className="text-red-500 text-xs mt-1" role="alert">{form2.formState.errors.dateOfBirth.message}</p>
+              <p id="dob-error" className="text-brand-red text-xs mt-1" role="alert">{form2.formState.errors.dateOfBirth.message}</p>
             )}
           </div>
 
           <fieldset>
             <legend className="block text-sm font-medium text-gray-700 mb-2">
-              Gender <span aria-hidden="true" className="text-red-500">*</span>
+              Gender <span aria-hidden="true" className="text-brand-red">*</span>
             </legend>
             <div className="flex flex-wrap gap-3">
               {[
@@ -384,7 +374,7 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
                   <input
                     type="radio"
                     value={opt.value}
-                    className="w-4 h-4 text-brand-light border-gray-300 focus:ring-brand-light"
+                    className="w-4 h-4 text-brand-red border-gray-300 focus:ring-brand-red"
                     {...form2.register("gender")}
                   />
                   <span className="text-sm text-gray-700">{opt.label}</span>
@@ -392,13 +382,13 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
               ))}
             </div>
             {form2.formState.errors.gender && (
-              <p className="text-red-500 text-xs mt-1" role="alert">{String(form2.formState.errors.gender.message)}</p>
+              <p className="text-brand-red text-xs mt-1" role="alert">{String(form2.formState.errors.gender.message)}</p>
             )}
           </fieldset>
 
           <fieldset>
             <legend className="block text-sm font-medium text-gray-700 mb-2">
-              Tobacco Use in the Past 6 Months? <span aria-hidden="true" className="text-red-500">*</span>
+              Tobacco Use in the Past 6 Months? <span aria-hidden="true" className="text-brand-red">*</span>
             </legend>
             <div className="flex gap-6">
               {[
@@ -409,7 +399,7 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
                   <input
                     type="radio"
                     value={opt.value}
-                    className="w-4 h-4 text-brand-light border-gray-300 focus:ring-brand-light"
+                    className="w-4 h-4 text-brand-red border-gray-300 focus:ring-brand-red"
                     {...form2.register("tobaccoUse")}
                   />
                   <span className="text-sm text-gray-700">{opt.label}</span>
@@ -417,7 +407,7 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
               ))}
             </div>
             {form2.formState.errors.tobaccoUse && (
-              <p className="text-red-500 text-xs mt-1" role="alert">{String(form2.formState.errors.tobaccoUse.message)}</p>
+              <p className="text-brand-red text-xs mt-1" role="alert">{String(form2.formState.errors.tobaccoUse.message)}</p>
             )}
           </fieldset>
 
@@ -433,8 +423,8 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
                   onClick={() => togglePriority(p)}
                   className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
                     coveragePriorities.includes(p)
-                      ? "bg-brand-light text-white border-brand-light"
-                      : "bg-white text-gray-700 border-gray-300 hover:border-brand-light hover:text-brand-light"
+                      ? "bg-brand-red text-white border-brand-red"
+                      : "bg-white text-gray-700 border-gray-300 hover:border-brand-red hover:text-brand-red"
                   }`}
                   aria-pressed={coveragePriorities.includes(p)}
                 >
@@ -446,11 +436,11 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
 
           <div>
             <label htmlFor="preferredTier" className="block text-sm font-medium text-gray-700 mb-1">
-              Preferred Plan Tier <span aria-hidden="true" className="text-red-500">*</span>
+              Preferred Plan Tier <span aria-hidden="true" className="text-brand-red">*</span>
             </label>
             <select
               id="preferredTier"
-              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
               aria-required="true"
               {...form2.register("preferredTier")}
             >
@@ -460,7 +450,7 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
               ))}
             </select>
             {form2.formState.errors.preferredTier && (
-              <p className="text-red-500 text-xs mt-1" role="alert">{String(form2.formState.errors.preferredTier.message)}</p>
+              <p className="text-brand-red text-xs mt-1" role="alert">{String(form2.formState.errors.preferredTier.message)}</p>
             )}
           </div>
 
@@ -468,14 +458,14 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="flex items-center gap-1 h-12 px-5 border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:border-brand-dark hover:text-brand-dark transition-colors"
+              className="flex items-center gap-1 h-12 px-5 border-2 border-brand-purple text-brand-purple font-semibold rounded-lg hover:bg-brand-purple hover:text-white transition-colors"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               Back
             </button>
             <button
               type="submit"
-              className="flex-1 h-12 bg-brand-light text-white font-semibold rounded-lg hover:bg-[#1e96cc] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center justify-center gap-2 shadow-sm"
+              className="flex-1 h-12 bg-brand-red text-white font-semibold rounded-lg hover:bg-[#b01626] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center justify-center gap-2 shadow-sm"
             >
               Next: Contact Info
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -487,53 +477,53 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
       {/* Step 3 */}
       {step === 3 && (
         <form onSubmit={form3.handleSubmit(handleStep3)} noValidate className="space-y-4">
-          <h3 className="text-xl font-bold text-brand-dark font-heading">Your Contact Info</h3>
+          <h3 className="text-xl font-bold text-brand-purple font-heading">Your Contact Info</h3>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1">
-                First Name <span aria-hidden="true" className="text-red-500">*</span>
+                First Name <span aria-hidden="true" className="text-brand-red">*</span>
               </label>
               <input
                 id="firstName"
                 type="text"
                 autoComplete="given-name"
-                className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+                className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
                 aria-required="true"
                 {...form3.register("firstName")}
               />
               {form3.formState.errors.firstName && (
-                <p className="text-red-500 text-xs mt-1" role="alert">{form3.formState.errors.firstName.message}</p>
+                <p className="text-brand-red text-xs mt-1" role="alert">{form3.formState.errors.firstName.message}</p>
               )}
             </div>
             <div>
               <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1">
-                Last Name <span aria-hidden="true" className="text-red-500">*</span>
+                Last Name <span aria-hidden="true" className="text-brand-red">*</span>
               </label>
               <input
                 id="lastName"
                 type="text"
                 autoComplete="family-name"
-                className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+                className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
                 aria-required="true"
                 {...form3.register("lastName")}
               />
               {form3.formState.errors.lastName && (
-                <p className="text-red-500 text-xs mt-1" role="alert">{form3.formState.errors.lastName.message}</p>
+                <p className="text-brand-red text-xs mt-1" role="alert">{form3.formState.errors.lastName.message}</p>
               )}
             </div>
           </div>
 
           <div>
             <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-              Phone Number <span aria-hidden="true" className="text-red-500">*</span>
+              Phone Number <span aria-hidden="true" className="text-brand-red">*</span>
             </label>
             <input
               id="phone"
               type="tel"
               autoComplete="tel"
               placeholder="(555) 555-5555"
-              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
               aria-required="true"
               value={form3.watch("phone") || ""}
               onChange={(e) => {
@@ -542,35 +532,35 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
               }}
             />
             {form3.formState.errors.phone && (
-              <p className="text-red-500 text-xs mt-1" role="alert">{form3.formState.errors.phone.message}</p>
+              <p className="text-brand-red text-xs mt-1" role="alert">{form3.formState.errors.phone.message}</p>
             )}
           </div>
 
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-              Email Address <span aria-hidden="true" className="text-red-500">*</span>
+              Email Address <span aria-hidden="true" className="text-brand-red">*</span>
             </label>
             <input
               id="email"
               type="email"
               autoComplete="email"
               placeholder="you@example.com"
-              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
               aria-required="true"
               {...form3.register("email")}
             />
             {form3.formState.errors.email && (
-              <p className="text-red-500 text-xs mt-1" role="alert">{form3.formState.errors.email.message}</p>
+              <p className="text-brand-red text-xs mt-1" role="alert">{form3.formState.errors.email.message}</p>
             )}
           </div>
 
           <div>
             <label htmlFor="bestTimeToCall" className="block text-sm font-medium text-gray-700 mb-1">
-              Best Time to Call <span aria-hidden="true" className="text-red-500">*</span>
+              Best Time to Call <span aria-hidden="true" className="text-brand-red">*</span>
             </label>
             <select
               id="bestTimeToCall"
-              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition"
+              className="w-full h-12 px-4 border border-gray-300 rounded-lg text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition"
               aria-required="true"
               {...form3.register("bestTimeToCall")}
             >
@@ -581,7 +571,7 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
               <option value="anytime">Anytime</option>
             </select>
             {form3.formState.errors.bestTimeToCall && (
-              <p className="text-red-500 text-xs mt-1" role="alert">{String(form3.formState.errors.bestTimeToCall.message)}</p>
+              <p className="text-brand-red text-xs mt-1" role="alert">{String(form3.formState.errors.bestTimeToCall.message)}</p>
             )}
           </div>
 
@@ -590,25 +580,25 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
             <label className="flex gap-3 cursor-pointer">
               <input
                 type="checkbox"
-                className="w-5 h-5 mt-0.5 shrink-0 text-brand-light border-gray-300 rounded focus:ring-brand-light"
+                className="w-5 h-5 mt-0.5 shrink-0 text-brand-red border-gray-300 rounded focus:ring-brand-red"
                 aria-required="true"
                 aria-describedby="tcpa-text"
                 {...form3.register("tcpaConsent")}
               />
               <span id="tcpa-text" className="text-xs text-gray-600 leading-relaxed">
-                By clicking &ldquo;Get My Free Quote&rdquo;, I agree to be contacted by PickMyACA and its licensed insurance agents at the phone number and email provided, including via autodialed calls, prerecorded messages, and SMS, even if my number is on a Do Not Call list. Consent is not a condition of purchase. Message and data rates may apply. I have read and accept the{" "}
-                <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-brand-light underline hover:text-brand-dark">Privacy Policy</a>
+                By clicking &ldquo;Get My Free Quote&rdquo;, I agree to be contacted by PrimeHealthACA and its licensed insurance agents at the phone number and email provided, including via autodialed calls, prerecorded messages, and SMS, even if my number is on a Do Not Call list. Consent is not a condition of purchase. Message and data rates may apply. I have read and accept the{" "}
+                <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-brand-red underline hover:text-brand-purple">Privacy Policy</a>
                 {" "}and{" "}
-                <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer" className="text-brand-light underline hover:text-brand-dark">Terms &amp; Conditions</a>.
+                <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer" className="text-brand-red underline hover:text-brand-purple">Terms &amp; Conditions</a>.
               </span>
             </label>
             {form3.formState.errors.tcpaConsent && (
-              <p className="text-red-500 text-xs mt-2" role="alert">{form3.formState.errors.tcpaConsent.message}</p>
+              <p className="text-brand-red text-xs mt-2" role="alert">{form3.formState.errors.tcpaConsent.message}</p>
             )}
           </div>
 
           {submitError && (
-            <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg" role="alert">
+            <div className="bg-red-50 border border-red-200 text-brand-red text-sm px-4 py-3 rounded-lg" role="alert">
               {submitError}
             </div>
           )}
@@ -617,7 +607,7 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="flex items-center gap-1 h-12 px-5 border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:border-brand-dark hover:text-brand-dark transition-colors"
+              className="flex items-center gap-1 h-12 px-5 border-2 border-brand-purple text-brand-purple font-semibold rounded-lg hover:bg-brand-purple hover:text-white transition-colors"
               disabled={isSubmitting}
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -626,7 +616,7 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 h-12 bg-brand-light text-white font-semibold rounded-lg hover:bg-[#1e96cc] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center justify-center gap-2 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+              className="flex-1 h-12 bg-brand-red text-white font-semibold rounded-lg hover:bg-[#b01626] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center justify-center gap-2 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <>
@@ -637,9 +627,7 @@ export default function QuoteForm({ initialTier, onSuccess }: QuoteFormProps) {
                   Submitting...
                 </>
               ) : (
-                <>
-                  Get My Free Quote →
-                </>
+                "Get My Free Quote →"
               )}
             </button>
           </div>

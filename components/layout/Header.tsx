@@ -20,7 +20,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full bg-white transition-shadow duration-200 ${
+        className={`sticky top-0 z-40 w-full bg-white transition-shadow duration-200 border-b-2 border-brand-purple ${
           scrolled ? "shadow-md" : "shadow-sm"
         }`}
         role="banner"
@@ -28,12 +28,12 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
-            <Link href="/" className="flex items-center shrink-0" aria-label="PickMyACA — Home">
+            <Link href="/" className="flex items-center shrink-0" aria-label="PrimeHealthACA — Home">
               <Image
                 src="/logo.svg"
-                alt="PickMyACA"
-                width={200}
-                height={50}
+                alt="PrimeHealthACA logo"
+                width={220}
+                height={54}
                 className="h-10 lg:h-12 w-auto"
                 priority
               />
@@ -46,19 +46,19 @@ export default function Header() {
             >
               <Link
                 href="/"
-                className="text-gray-700 font-medium hover:text-brand-light transition-colors duration-150"
+                className="text-gray-700 font-medium hover:text-brand-purple transition-colors duration-150"
               >
                 Home
               </Link>
               <Link
                 href="/about"
-                className="text-gray-700 font-medium hover:text-brand-light transition-colors duration-150"
+                className="text-gray-700 font-medium hover:text-brand-purple transition-colors duration-150"
               >
                 About
               </Link>
               <Link
                 href="/contact"
-                className="text-gray-700 font-medium hover:text-brand-light transition-colors duration-150"
+                className="text-gray-700 font-medium hover:text-brand-purple transition-colors duration-150"
               >
                 Contact
               </Link>
@@ -68,7 +68,7 @@ export default function Header() {
             <div className="hidden lg:flex items-center gap-4">
               <a
                 href="tel:+18880000000"
-                className="flex items-center gap-2 text-brand-dark font-semibold hover:text-brand-light transition-colors duration-150"
+                className="flex items-center gap-2 text-brand-purple font-semibold hover:text-brand-red transition-colors duration-150"
                 aria-label="Call us at 1-888-000-0000"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
@@ -76,7 +76,7 @@ export default function Header() {
               </a>
               <QuoteDialog
                 trigger={
-                  <button className="bg-brand-light text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-[#1e96cc] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 shadow-sm">
+                  <button className="bg-brand-red text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-[#b01626] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 shadow-sm">
                     Get a Free Quote
                   </button>
                 }
@@ -85,7 +85,7 @@ export default function Header() {
 
             {/* Mobile hamburger */}
             <button
-              className="lg:hidden p-2 rounded-md text-gray-700 hover:text-brand-light hover:bg-gray-100 transition-colors"
+              className="lg:hidden p-2 rounded-md text-gray-700 hover:text-brand-purple hover:bg-gray-100 transition-colors"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}

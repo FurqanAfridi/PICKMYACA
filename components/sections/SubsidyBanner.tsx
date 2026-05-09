@@ -3,7 +3,7 @@ import QuoteDialog from "@/components/forms/QuoteDialog";
 export default function SubsidyBanner() {
   return (
     <section
-      className="py-16 bg-brand-light"
+      className="py-16 bg-brand-red"
       aria-labelledby="subsidy-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -18,7 +18,7 @@ export default function SubsidyBanner() {
         </p>
         <QuoteDialog
           trigger={
-            <button className="bg-brand-dark text-white font-bold px-10 py-4 rounded-xl text-lg hover:bg-[#0d3a5f] hover:-translate-y-0.5 transition-all duration-150 shadow-lg">
+            <button className="bg-white text-brand-purple font-bold px-10 py-4 rounded-xl text-lg hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-150 shadow-lg">
               Check My Subsidy →
             </button>
           }

@@ -12,7 +12,7 @@ const testimonials = [
     name: "David L.",
     location: "Phoenix, AZ",
     quote:
-      "After losing my job, I was terrified about losing coverage. PickMyACA found me a Silver plan for my whole family at a price I could afford. Truly a lifesaver.",
+      "After losing my job, I was terrified about losing coverage. PrimeHealthACA found me a Silver plan for my whole family at a price I could afford. Truly a lifesaver.",
     initials: "DL",
   },
   {
@@ -42,11 +42,11 @@ export default function Testimonials() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <p className="text-brand-light font-semibold text-sm uppercase tracking-wider mb-3">
+          <p className="text-brand-red font-semibold text-sm uppercase tracking-wider mb-3">
             Real Stories
           </p>
-          <h2 id="testimonials-heading" className="font-heading text-3xl sm:text-4xl font-bold text-brand-dark mb-4">
-            Families Who Found Coverage With PickMyACA
+          <h2 id="testimonials-heading" className="font-heading text-3xl sm:text-4xl font-bold text-brand-purple mb-4">
+            Families Who Found Coverage With PrimeHealthACA
           </h2>
         </div>
 
@@ -62,13 +62,13 @@ export default function Testimonials() {
               </blockquote>
               <figcaption className="flex items-center gap-3">
                 <div
-                  className="w-10 h-10 rounded-full bg-brand-dark flex items-center justify-center text-white font-bold text-sm shrink-0"
+                  className="w-10 h-10 rounded-full bg-brand-purple flex items-center justify-center text-white font-bold text-sm shrink-0"
                   aria-hidden="true"
                 >
                   {t.initials}
                 </div>
                 <div>
-                  <p className="font-semibold text-brand-dark text-sm">{t.name}</p>
+                  <p className="font-semibold text-brand-purple text-sm">{t.name}</p>
                   <p className="text-gray-500 text-xs">{t.location}</p>
                 </div>
               </figcaption>
