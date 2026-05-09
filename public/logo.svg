@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 70" fill="none" role="img" aria-label="PickMyACA">
+  <!-- Shield background -->
+  <path d="M18 8 L38 4 L58 8 L58 32 C58 46 38 58 38 58 C38 58 18 46 18 32 Z" fill="#0A2A47"/>
+  <!-- Shield inner glow -->
+  <path d="M22 12 L38 9 L54 12 L54 32 C54 44 38 54 38 54 C38 54 22 44 22 32 Z" fill="#26A9E0" opacity="0.3"/>
+  <!-- Heart with pulse line -->
+  <path d="M30 28 C30 25 32 23 34 23 C35.5 23 36.8 24 37.5 25.2 C38.2 24 39.5 23 41 23 C43 23 45 25 45 28 C45 30 43.5 32 41.5 34 L37.5 37.5 L33.5 34 C31.5 32 30 30 30 28Z" fill="white"/>
+  <!-- ECG/pulse line -->
+  <polyline points="24,33 28,33 30,29 33,38 36,27 39,33 44,33 48,33" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <!-- Checkmark overlay -->
+  <path d="M52 20 L56 24 L62 15" stroke="#26A9E0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- "PickMy" text in dark blue -->
+  <text x="72" y="44" font-family="Poppins, Montserrat, Arial, sans-serif" font-weight="700" font-size="28" fill="#0A2A47" letter-spacing="-0.5">PickMy</text>
+  <!-- "ACA" text in light blue -->
+  <text x="181" y="44" font-family="Poppins, Montserrat, Arial, sans-serif" font-weight="700" font-size="28" fill="#26A9E0" letter-spacing="-0.5">ACA</text>
+</svg>
