@@ -1,17 +1,19 @@
-# PickMyACA — ACA Health Insurance Quote Site
+# PrimeHealthACA — ACA Health Insurance Quote Funnel
 
-A complete, production-ready ACA (Affordable Care Act / Obamacare) health insurance quote website built with Next.js 14, TypeScript, TailwindCSS, and shadcn/ui.
+A complete, production-ready ACA (Affordable Care Act) health insurance quote funnel for **PrimeHealthACA** (primehealthaca.com), built with Next.js, TypeScript, TailwindCSS, and Framer Motion.
 
-## Features
+## What This Is
 
-- **3-step quote wizard** with Zod validation, session storage persistence, and success state
-- **Global "Get a Free Quote" modal** accessible from every page
-- **5 fully built pages**: Home, About, Contact, Privacy Policy, Terms & Conditions
-- **API routes** for quote and contact submissions (Resend email integration)
-- **SEO-optimized**: sitemap, robots.txt, per-page metadata, JSON-LD structured data
-- **Accessible**: WCAG AA contrast, keyboard navigation, focus traps, skip links
-- **Mobile-first responsive** with hamburger menu and floating call button
-- **TCPA consent** verbatim compliance text built into the form
+A **single-page conversion funnel** — the site IS the 5-step quote wizard. There are no traditional About / Contact / Blog pages. The only secondary routes are three legal pages required for TCPA compliance.
+
+## Routes
+
+| Route | Purpose |
+|---|---|
+| `/` | Landing page = 5-step quote wizard |
+| `/privacy-policy` | Privacy Policy |
+| `/terms-and-conditions` | Terms & Conditions |
+| `/arbitration-policy` | Arbitration Policy + class-action waiver |
 
 ## Quick Start
 
@@ -21,106 +23,102 @@ npm install
 
 # 2. Set up environment variables
 cp .env.example .env.local
-# Edit .env.local and fill in your RESEND_API_KEY and TO_EMAIL
+# Edit .env.local — fill in RESEND_API_KEY and TO_EMAIL
 
-# 3. Add your logo
-# Place your logo file at /public/logo.png (or .svg)
-
-# 4. Run the development server
+# 3. Run the development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment Variables
 
 | Variable | Description | Required |
 |---|---|---|
-| `RESEND_API_KEY` | Your Resend API key for sending lead emails | Optional (logs to stdout if absent) |
-| `TO_EMAIL` | Email address to receive quote/contact submissions | Optional |
+| `RESEND_API_KEY` | Resend API key for emailing leads | Optional (skipped if absent) |
+| `TO_EMAIL` | Inbox to receive new lead notifications | Optional |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL | Optional |
 
-Without these variables, form submissions are accepted and logged to stdout — useful for development.
+Without `RESEND_API_KEY`, form submissions return `{ ok: true }` silently — useful during development.
 
 ## Email Setup (Resend)
 
 1. Sign up at [resend.com](https://resend.com)
-2. Add and verify your sending domain (`pickmyaca.com`)
-3. Create an API key and add it to `.env.local`
-4. Update `from` address in `/app/api/quote/route.ts` if using a different email
+2. Add and verify your sending domain (`primehealthaca.com`)
+3. Create an API key and add it to `.env.local` as `RESEND_API_KEY`
+4. Set `TO_EMAIL` to the inbox that should receive leads (e.g. `leads@primehealthaca.com`)
 
 ## Logo
 
-Place your logo file at `/public/logo.png` (PNG or SVG). The site references `/logo.png` in the Header and Footer. Target size: ~180×48px (will be displayed at 48px height on desktop, 36px on mobile).
+The logo is at `/public/logo.svg`. The footer renders it with `brightness-0 invert` (white version on the dark purple background). If you replace the SVG with a PNG, update the `src` attribute in `Header.tsx` and `Footer.tsx`.
 
-The footer uses CSS `brightness-0 invert` to display the logo in white on the dark background — ensure your logo works in this inverted state, or use a separate white-version logo.
+## Brand Colors
 
-## Swapping Placeholder Content
-
-| Location | Placeholder | File |
+| Token | Hex | Usage |
 |---|---|---|
-| Phone number | `+1 (888) 000-0000` | `Header.tsx`, `Footer.tsx`, `MobileNav.tsx`, pages |
-| Business email | `info@pickmyaca.com` | `Footer.tsx`, contact page |
-| Agent names/NPNs | Placeholder team | `app/about/page.tsx` |
-| Office address | `[Company Address]` | Legal pages, `contact/page.tsx` |
-| Google Maps embed | Placeholder coordinates | `app/contact/page.tsx` |
-| Company founding year | `2018` | `app/about/page.tsx` |
-| Governing state (T&C) | `[Governing State]` | `app/terms-and-conditions/page.tsx` |
+| `brand-primary` | `#5D1F7D` | Headings, header border, footer background, step circles |
+| `brand-accent` | `#D01B30` | All CTA buttons, active step, phone number |
+
+These are registered in both `tailwind.config.ts` and `app/globals.css` (`@theme inline`).
 
 ## Deploy to Vercel
 
 ```bash
-# Push to GitHub, then:
-# 1. Go to vercel.com and import your repository
-# 2. Add environment variables in the Vercel dashboard
-# 3. Deploy — zero config required
-```
-
-Or deploy via CLI:
-
-```bash
+# Option 1: Push to GitHub → import at vercel.com
+# Option 2: CLI
 npx vercel --prod
 ```
 
-## Legal Compliance
-
-⚠️ **Important:** The Privacy Policy and Terms & Conditions pages are templates. Before going live:
-- Have a licensed insurance compliance attorney review both documents
-- Verify TCPA consent language meets current FCC/FTC requirements
-- Ensure CMS marketing guidelines are followed for ACA-related content
-- Check state-specific insurance marketing regulations
+In the Vercel dashboard:
+1. Add `RESEND_API_KEY` and `TO_EMAIL` as environment variables
+2. Set the custom domain to `primehealthaca.com`
+3. Vercel auto-detects Next.js — no build configuration needed
 
 ## Project Structure
 
 ```
 app/
-  layout.tsx              # Global layout with fonts, Header, Footer
-  page.tsx                # Home page
-  about/page.tsx          # About page
-  contact/page.tsx        # Contact page
-  privacy-policy/         # Privacy Policy
-  terms-and-conditions/   # Terms & Conditions
-  api/quote/route.ts      # Quote submission API
-  api/contact/route.ts    # Contact form API
-  sitemap.ts              # Auto-generated sitemap
-  robots.ts               # robots.txt
+  layout.tsx                     # Root layout — fonts, Header, Footer, JSON-LD
+  page.tsx                       # Landing page (funnel + WhyUs + FAQ)
+  privacy-policy/page.tsx
+  terms-and-conditions/page.tsx
+  arbitration-policy/page.tsx
+  api/submit/route.ts            # POST handler → Resend lead email
+  sitemap.ts                     # Auto-generated sitemap.xml
+  robots.ts                      # robots.txt
 
 components/
   layout/
-    Header.tsx            # Sticky header with nav + quote CTA
-    Footer.tsx            # 4-column footer + compliance disclaimer
-    MobileNav.tsx         # Full-height mobile drawer
-  forms/
-    QuoteForm.tsx         # 3-step quote wizard
-    QuoteDialog.tsx       # Modal wrapper for QuoteForm
-    ContactForm.tsx       # Simple contact form
+    Header.tsx                   # Sticky header — logo + Get Started CTA
+    Footer.tsx                   # Compliance disclaimer + legal links + mobile call bar
+    CallCard.tsx                 # Always-visible phone block (desktop right rail)
+  funnel/
+    QuoteFunnel.tsx              # 5-step wizard orchestrator
+    StepIndicator.tsx            # Progress circles / mobile dots
+    steps/
+      Step1Coverage.tsx          # Insurance status radio
+      Step2Plans.tsx             # Coverage type radio
+      Step3DOB.tsx               # DOB selects + age guardrail
+      Step4Zip.tsx               # ZIP input (optional)
+      Step5Info.tsx              # Name / phone / email / TCPA consent + submit
+    SuccessScreen.tsx            # Post-submit confirmation
+
   sections/
-    Hero.tsx, TrustStrip.tsx, WhyChooseUs.tsx, HowItWorks.tsx
-    MetalTiers.tsx, SubsidyBanner.tsx, Testimonials.tsx
-    FAQ.tsx, CTABanner.tsx
+    WhyUs.tsx                    # 3-card trust section
+    FAQ.tsx                      # 3-question accordion
 
 lib/
-  utils.ts                # cn() utility + phone formatter
-  validations/
-    quote.ts              # Zod schemas for 3-step form
-    contact.ts            # Zod schema for contact form
+  validations/funnel.ts          # Per-step Zod schemas + full schema
+  utils.ts                       # cn() utility
+
+public/
+  logo.svg                       # PrimeHealthACA brand logo
 ```
+
+## Legal Compliance
+
+⚠️ **Before going live**, have a licensed insurance compliance attorney review:
+- Privacy Policy (TCPA, CCPA, CMS marketing rules)
+- Terms & Conditions (governing law placeholder)
+- Arbitration Policy (AAA rules, class-action waiver, opt-out procedure)
+- TCPA consent language on Step 5 for current FCC/FTC compliance

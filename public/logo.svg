@@ -1,17 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 70" fill="none" role="img" aria-label="PickMyACA">
-  <!-- Shield background -->
-  <path d="M18 8 L38 4 L58 8 L58 32 C58 46 38 58 38 58 C38 58 18 46 18 32 Z" fill="#0A2A47"/>
-  <!-- Shield inner glow -->
-  <path d="M22 12 L38 9 L54 12 L54 32 C54 44 38 54 38 54 C38 54 22 44 22 32 Z" fill="#26A9E0" opacity="0.3"/>
-  <!-- Heart with pulse line -->
-  <path d="M30 28 C30 25 32 23 34 23 C35.5 23 36.8 24 37.5 25.2 C38.2 24 39.5 23 41 23 C43 23 45 25 45 28 C45 30 43.5 32 41.5 34 L37.5 37.5 L33.5 34 C31.5 32 30 30 30 28Z" fill="white"/>
-  <!-- ECG/pulse line -->
-  <polyline points="24,33 28,33 30,29 33,38 36,27 39,33 44,33 48,33" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-  <!-- Checkmark overlay -->
-  <path d="M52 20 L56 24 L62 15" stroke="#26A9E0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" fill="none" role="img" aria-label="PrimeHealthACA">
+  <!-- Shield outline -->
+  <path d="M80 8 L116 8 C118 8 120 10 120 12 L120 52 C120 72 104 86 80 96 C56 86 40 72 40 52 L40 12 C40 10 42 8 44 8 Z"
+    stroke="#5D1F7D" stroke-width="4.5"/>
 
-  <!-- "PickMy" text in dark blue -->
-  <text x="72" y="44" font-family="Poppins, Montserrat, Arial, sans-serif" font-weight="700" font-size="28" fill="#0A2A47" letter-spacing="-0.5">PickMy</text>
-  <!-- "ACA" text in light blue -->
-  <text x="181" y="44" font-family="Poppins, Montserrat, Arial, sans-serif" font-weight="700" font-size="28" fill="#26A9E0" letter-spacing="-0.5">ACA</text>
+  <!-- Red cross at top -->
+  <rect x="76" y="16" width="8" height="22" rx="1.5" fill="#D01B30"/>
+  <rect x="69" y="23" width="22" height="8" rx="1.5" fill="#D01B30"/>
+
+  <!-- Heart outline -->
+  <path d="M80 82 C72 74 55 65 55 52 C55 44 62 39 69 43 C73.5 45.5 77.5 50 80 54 C82.5 50 86.5 45.5 91 43 C98 39 105 44 105 52 C105 65 88 74 80 82 Z"
+    stroke="#D01B30" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Checkmark over heart -->
+  <path d="M67 56 L76 66 L97 46" stroke="#D01B30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- PrimeHealth in primary -->
+  <text x="136" y="55" font-family="Poppins, Georgia, serif" font-weight="700" font-size="27" fill="#5D1F7D" letter-spacing="-0.3">PrimeHealth</text>
+  <!-- ACA in accent -->
+  <text x="136" y="84" font-family="Poppins, Georgia, serif" font-weight="700" font-size="27" fill="#D01B30" letter-spacing="-0.3">ACA</text>
+
+  <!-- Thin rule -->
+  <line x1="136" y1="92" x2="312" y2="92" stroke="#D01B30" stroke-width="1.2" opacity="0.55"/>
+  <!-- Center dot -->
+  <circle cx="224" cy="104" r="2.8" fill="#D01B30"/>
 </svg>

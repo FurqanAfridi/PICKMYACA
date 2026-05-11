@@ -1,152 +1,102 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, Clock } from "lucide-react";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer
-      className="bg-brand-dark text-white"
+      className="bg-brand-primary text-white"
       role="contentinfo"
       aria-label="Site footer"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
-        {/* 4-column grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Col 1: Brand */}
-          <div>
-            <Link href="/" aria-label="PickMyACA — Home">
-              <Image
-                src="/logo.svg"
-                alt="PickMyACA"
-                width={180}
-                height={46}
-                className="h-11 w-auto brightness-0 invert mb-4"
-              />
-            </Link>
-            <p className="text-gray-300 text-sm leading-relaxed mb-3">
-              Helping Americans find affordable ACA health coverage.
-            </p>
-            <p className="text-gray-400 text-xs leading-relaxed">
-              PickMyACA is a private, independent insurance agency. Licensed insurance agents are available to assist with plan selection and enrollment.
-            </p>
-          </div>
-
-          {/* Col 2: Quick Links */}
-          <div>
-            <h3 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">
-              Quick Links
-            </h3>
-            <ul className="space-y-2">
-              {[
-                { href: "/", label: "Home" },
-                { href: "/about", label: "About PickMyACA" },
-                { href: "/contact", label: "Contact Us" },
-              ].map(({ href, label }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-gray-300 text-sm hover:text-brand-light transition-colors duration-150"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-brand-light text-sm font-semibold hover:text-white transition-colors duration-150"
-                >
-                  Get a Free Quote →
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Legal */}
-          <div>
-            <h3 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">
-              Legal
-            </h3>
-            <ul className="space-y-2">
-              {[
-                { href: "/privacy-policy", label: "Privacy Policy" },
-                { href: "/terms-and-conditions", label: "Terms & Conditions" },
-              ].map(({ href, label }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-gray-300 text-sm hover:text-brand-light transition-colors duration-150"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4: Contact */}
-          <div>
-            <h3 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider">
-              Contact Us
-            </h3>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="tel:+18880000000"
-                  className="flex items-center gap-2 text-gray-300 text-sm hover:text-brand-light transition-colors duration-150"
-                  aria-label="Phone number"
-                >
-                  <Phone className="w-4 h-4 shrink-0 text-brand-light" aria-hidden="true" />
-                  <span>+1 (888) 000-0000</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:info@pickmyaca.com"
-                  className="flex items-center gap-2 text-gray-300 text-sm hover:text-brand-light transition-colors duration-150"
-                  aria-label="Email address"
-                >
-                  <Mail className="w-4 h-4 shrink-0 text-brand-light" aria-hidden="true" />
-                  <span>info@pickmyaca.com</span>
-                </a>
-              </li>
-              <li>
-                <div className="flex items-start gap-2 text-gray-300 text-sm">
-                  <Clock className="w-4 h-4 shrink-0 text-brand-light mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p>Mon–Fri: 9am–7pm EST</p>
-                    <p>Sat: 10am–4pm EST</p>
-                    <p>Sun: Closed</p>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </div>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+        {/* Logo + tagline */}
+        <div className="flex flex-col items-center mb-8">
+          <Link href="/" aria-label="PrimeHealthACA — Home">
+            <Image
+              src="/logo.svg"
+              alt="PrimeHealthACA"
+              width={220}
+              height={64}
+              className="h-16 w-auto brightness-0 invert mb-3"
+            />
+          </Link>
+          <p className="text-white/80 text-sm text-center">
+            Helping Americans find affordable ACA health coverage.
+          </p>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-white/10 pt-8">
-          {/* Compliance disclaimer */}
-          <p className="text-gray-400 text-xs leading-relaxed mb-4 max-w-4xl">
-            <em>
-              PickMyACA is a private, independent insurance agency and is not affiliated with or endorsed by the U.S. government, Healthcare.gov, the Centers for Medicare &amp; Medicaid Services, or any state or federal Marketplace. Plans and benefits vary by state and provider.
-            </em>
+        {/* Compliance disclaimer */}
+        <div className="border-t border-white/20 pt-8 mb-6">
+          <p className="text-white/70 text-xs leading-relaxed mb-4">
+            PrimeHealthACA is a private, independent insurance referral service. We are not affiliated with
+            or endorsed by the U.S. government, Healthcare.gov, the Centers for Medicare &amp; Medicaid
+            Services, or any state or federal Health Insurance Marketplace. Participating sales agencies
+            represent ACA Marketplace plans, Short-Term Medical, Dental, Vision, and other supplemental
+            health insurance products. We do not offer every plan available in your area. Currently, we work
+            with [insert number] carriers offering [insert number] products in your area.
           </p>
-          <p className="text-gray-500 text-xs">
-            &copy; {year} PickMyACA. All rights reserved.
+          <p className="text-white/70 text-xs leading-relaxed mb-4">
+            To ensure you have full information on all options available to you, please visit{" "}
+            <a
+              href="https://healthcare.gov"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-white transition-colors"
+            >
+              Healthcare.gov
+            </a>{" "}
+            or call 1-800-318-2596 (TTY: 1-855-889-4325), which is available 24 hours a day, 7 days a week.
+            Alternatively, you can contact your state&rsquo;s Marketplace directly.
           </p>
+          <p className="text-white/60 text-xs">Last Updated: May 11, 2026.</p>
+        </div>
+
+        {/* Bottom strip */}
+        <div className="border-t border-white/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-white/60 text-xs">
+            &copy; {year} PrimeHealthACA. All rights reserved.
+          </p>
+          <nav aria-label="Legal links" className="flex items-center gap-4 text-xs">
+            {[
+              { href: "/privacy-policy", label: "Privacy Policy" },
+              { href: "/terms-and-conditions", label: "Terms & Conditions" },
+              { href: "/arbitration-policy", label: "Arbitration Policy" },
+            ].map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="text-white/70 hover:text-brand-accent transition-colors duration-150"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
 
-      {/* Mobile floating call button */}
+      {/* Mobile sticky call bar */}
       <a
         href="tel:+18880000000"
-        className="fixed bottom-6 right-6 z-30 lg:hidden bg-brand-light text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:bg-[#1e96cc] transition-colors active:scale-95"
-        aria-label="Call PickMyACA"
+        className="fixed bottom-0 left-0 right-0 z-30 lg:hidden flex items-center justify-center gap-3 bg-brand-accent text-white py-3 px-4 shadow-lg"
+        aria-label="Call PrimeHealthACA now"
       >
-        <Phone className="w-6 h-6" aria-hidden="true" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.64 3.36a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span className="font-semibold">Call Now — +1 (888) 000-0000</span>
       </a>
     </footer>
   );

@@ -10,11 +10,12 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          dark: "#0A2A47",
-          light: "#26A9E0",
+          primary: "#5D1F7D",
+          accent: "#D01B30",
         },
         gray: {
-          200: "#E5E7EB",
+          100: "#F3F4F6",
+          300: "#D1D5DB",
           700: "#374151",
         },
       },
